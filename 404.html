@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Page not found · Justinas Mockevicius</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <script>
+    // Apply the theme saved by the main site, if any.
+    try {
+      var saved = localStorage.getItem('jm-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) { /* storage blocked: follow the system setting */ }
+  </script>
+  <style>
+    /* Same tokens as the main site */
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --ink: #111110;
+      --muted: #5c5c57;
+      --plane: #f3f3f0;
+      --line: #d8d8d4;
+      --accent: #1a7f37;
+      --accent-soft: #e6f4ea;
+      --on-accent: #ffffff;
+      --radius: 10px;
+      --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    /* Dark version: follows the system unless the visitor chose light */
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #161615;
+        --ink: #ededea;
+        --muted: #a3a39d;
+        --plane: #1f1f1d;
+        --line: #30302d;
+        --accent: #3fb950;
+        --accent-soft: #13281a;
+        --on-accent: #0b1a0f;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #161615;
+      --ink: #ededea;
+      --muted: #a3a39d;
+      --plane: #1f1f1d;
+      --line: #30302d;
+      --accent: #3fb950;
+      --accent-soft: #13281a;
+      --on-accent: #0b1a0f;
+    }
+
+    * { box-sizing: border-box; min-width: 0; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 48px max(5vw, 16px);
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 17px/1.6 var(--sans);
+      overflow-x: clip;
+    }
+
+    main {
+      width: 100%;
+      max-width: 640px;
+      padding: 32px;
+      background: var(--plane);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .terminal {
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      font: 400 14px/1.7 var(--mono);
+      color: var(--muted);
+      overflow-wrap: anywhere;
+      max-width: none;
+    }
+
+    .terminal .prompt { color: var(--accent); }
+    .terminal .error { color: var(--ink); }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    p { margin: 0 0 28px; color: var(--muted); max-width: 52ch; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: 999px;
+      font: 500 15px/1 var(--mono);
+      text-decoration: none;
+    }
+
+    .btn:hover { filter: brightness(1.08); }
+
+    .btn:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="terminal">
+      <span class="prompt">$</span> git checkout <span id="missing-path">this-page</span><br>
+      <span class="error">error: pathspec did not match any file(s) known to git</span>
+    </p>
+    <h1>404 — this page isn't in the changelog</h1>
+    <p>The link may be old or mistyped. Everything lives on the main page.</p>
+    <a class="btn" href="/"><span class="dot" aria-hidden="true"></span>Back to HEAD</a>
+  </main>
+
+  <script>
+    // Show the path that was requested, as part of the fake git command.
+    (function () {
+      var el = document.getElementById('missing-path');
+      if (el && location.pathname && location.pathname !== '/') {
+        var path = location.pathname.replace(/^\//, '');
+        try { path = decodeURIComponent(path); } catch (e) { /* keep encoded */ }
+        el.textContent = path;
+      }
+    })();
+  </script>
+</body>
+</html>

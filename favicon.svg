@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>JM</title>
+  <!-- Ink tile -->
+  <rect width="32" height="32" rx="7" fill="#111110"/>
+  <!-- "J" and "M" drawn as shapes so they render the same everywhere -->
+  <path fill="#ffffff" d="M9.3 11h3.2v13H5v-6h3.2v2.8h1.1z"/>
+  <path fill="#ffffff" d="M15 24V11h3.6l2.4 4 2.4-4H27v13h-3.2v-7.2L21 20.6l-2.8-3.8V24z"/>
+  <!-- Green commit node: the HEAD marker -->
+  <circle cx="25.5" cy="6" r="2.6" fill="#1a7f37"/>
+</svg>

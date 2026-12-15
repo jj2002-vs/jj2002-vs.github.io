@@ -1,0 +1,867 @@
+/* ==========================================================================
+   sections.css — About, Experience, Projects, Skills, Contact
+   Every rule is scoped to a section id or uses an s- prefixed class, so it
+   never collides with style.css. Only the shared tokens from style.css are
+   used (--bg, --ink, --muted, --plane, --line, --accent, --accent-soft,
+   --on-accent, --radius, --max, --sans, --mono).
+   ========================================================================== */
+
+/* ---------- Shared helpers (s- prefix) ---------- */
+
+/* Visually hidden, still read by screen readers */
+.s-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Small mono "Copy" button; the ::after pad keeps a 44px tap target */
+.s-copy {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  min-width: 64px;
+  padding: 0 14px;
+  font: 500 13px/1 var(--mono);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.s-copy::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+.s-copy:hover { border-color: var(--muted); }
+.s-copy.is-done {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Alternate full-bleed bands: Experience and Skills sit on the plane colour */
+#experience,
+#skills {
+  background: var(--plane);
+  border-block: 1px solid var(--line);
+}
+
+
+/* ==========================================================================
+   02 · About — README.md
+   ========================================================================== */
+
+#about .s-about-grid {
+  display: grid;
+  gap: 40px;
+}
+
+#about .s-about-copy p {
+  margin: 0 0 1.1em;
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+#about .s-about-copy p:first-child {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.6;
+}
+#about .s-about-copy p:last-child { margin-bottom: 0; }
+
+/* "Currently" — a small README checklist */
+#about .s-readme {
+  padding: 20px 22px;
+  background: var(--plane);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#about .s-readme-title {
+  margin: 0 0 14px;
+  font: 500 15px/1.4 var(--mono);
+  color: var(--ink);
+}
+#about .s-hash { color: var(--muted); }
+
+#about .s-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font: 400 14px/1.55 var(--mono);
+  color: var(--ink);
+}
+#about .s-checklist li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+#about .s-box {
+  white-space: pre;
+  color: var(--muted);
+}
+#about .is-done .s-box { color: var(--accent); }
+
+#about .s-readme-foot {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font: 400 14px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+@media (min-width: 860px) {
+  #about .s-about-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+
+/* ==========================================================================
+   03 · Experience — CHANGELOG.md timeline
+   Each release draws its own node, plus a rail down to the next node.
+   ========================================================================== */
+
+#experience .s-log {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 28px;
+  max-width: 940px;
+}
+
+#experience .s-rel {
+  position: relative;
+  display: grid;
+  gap: 8px 32px;
+  padding-bottom: 44px;
+}
+#experience .s-rel:last-child { padding-bottom: 0; }
+
+/* Node */
+#experience .s-rel::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--plane);
+  border: 1.5px solid var(--muted);
+}
+/* Rail from this node down to the next one */
+#experience .s-rel:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: -23px;
+  top: 16px;
+  bottom: -5px;
+  width: 1px;
+  background: var(--line);
+}
+/* HEAD of the changelog: the green node */
+#experience .s-rel.is-latest::before {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+#experience .s-rel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+#experience .s-ver {
+  font: 500 14px/1.5 var(--mono);
+  color: var(--ink);
+}
+#experience .s-date {
+  font: 400 13px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+/* Badges built on the shared .tag pill */
+#experience .tag.s-flag-latest {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+#experience .tag.s-flag-breaking {
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+#experience .s-rel-title {
+  margin: 0;
+  font: 700 clamp(19px, 2.2vw, 22px)/1.3 var(--sans);
+  color: var(--ink);
+}
+#experience .s-rel-sub {
+  font-weight: 400;
+  color: var(--muted);
+}
+#experience .s-rel-place {
+  margin: 4px 0 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* Diff-style change lines */
+#experience .s-changes {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 68ch;
+}
+#experience .s-changes li {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+#experience .s-mark {
+  font: 500 13px/1.6 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+#experience .s-add .s-mark { color: var(--accent); }
+#experience .s-changes a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 3px;
+}
+#experience .s-changes a:hover { text-decoration-color: currentColor; }
+
+/* v1.x — compact sub-list of hospitality and retail roles */
+#experience .s-roles {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  max-width: 68ch;
+  border-top: 1px solid var(--line);
+}
+#experience .s-roles li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.5;
+}
+#experience .s-role {
+  font-weight: 500;
+  color: var(--ink);
+}
+#experience .s-org { color: var(--muted); }
+#experience .s-when {
+  margin-left: auto;
+  font: 400 13px/1.5 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+}
+#experience .s-when.is-now { color: var(--accent); }
+
+/* Narrow phones: let the marker sit inline so the text gets the full width */
+@media (max-width: 559px) {
+  #experience .s-changes li { display: block; }
+  #experience .s-mark { margin-right: 10px; }
+}
+
+@media (min-width: 760px) {
+  #experience .s-log { padding-left: 32px; }
+  #experience .s-rel::before { left: -32px; }
+  #experience .s-rel:not(:last-child)::after { left: -27px; }
+  #experience .s-rel { grid-template-columns: 210px minmax(0, 1fr); }
+  #experience .s-rel-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+
+/* ==========================================================================
+   04 · Projects — releases/
+   ========================================================================== */
+
+#projects .s-releases {
+  display: grid;
+  gap: 24px;
+}
+
+#projects .s-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#projects .s-card:hover { border-color: var(--muted); }
+
+/* Gentle lift only for real pointers and only when motion is welcome */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #projects .s-card {
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  #projects .s-card:hover { transform: translateY(-3px); }
+}
+
+/* Screenshot frame: hatched placeholder; a real PNG covers it when present */
+#projects .shot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--plane);
+  background-image: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 12px);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 2px);
+}
+#projects .shot-cap {
+  padding: 6px 12px;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+#projects .shot img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: transparent; /* hide alt text flash before onerror removes a missing image */
+}
+
+#projects .s-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#projects .s-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+#projects .tag.s-flag-latest {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+#projects .s-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+}
+#projects .s-state::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+}
+
+#projects .s-card h3 {
+  margin: 0;
+  font: 700 clamp(22px, 2.6vw, 26px)/1.2 var(--sans);
+  color: var(--ink);
+}
+#projects .s-card--feature h3 { font-size: clamp(28px, 3.6vw, 36px); }
+
+#projects .s-summary {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+#projects .s-notes-title {
+  margin: 6px 0 0;
+  font: 500 14px/1.4 var(--sans);
+  color: var(--muted);
+}
+
+/* Conventional-commit style notes: type on the left, note on the right */
+#projects .s-notes {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+#projects .s-notes > div {
+  display: grid;
+  gap: 2px 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+#projects .s-notes dt {
+  font: 500 13px/1.7 var(--mono);
+  color: var(--ink);
+}
+#projects .s-notes dd {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+@media (min-width: 480px) {
+  #projects .s-notes > div { grid-template-columns: 82px minmax(0, 1fr); }
+}
+
+#projects .s-tags {
+  list-style: none;
+  margin: auto 0 0; /* pins tags to the bottom so paired cards line up */
+  padding: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#projects .s-card-foot {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Featured card pieces (stacked on small screens: shot, intro, notes, tags) */
+#projects .s-feature-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#projects .s-feature-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#projects .s-feature-foot .s-tags { margin: 0; padding: 0; }
+
+@media (min-width: 760px) {
+  #projects .s-releases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #projects .s-card--feature { grid-column: 1 / -1; }
+}
+
+/* Wide: shot beside the intro and tags, release notes full width below */
+@media (min-width: 980px) {
+  #projects .s-card--feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "shot  head"
+      "shot  foot"
+      "notes notes";
+    gap: 24px 40px;
+    padding: 32px;
+  }
+  #projects .s-card--feature .shot { grid-area: shot; align-self: start; }
+  #projects .s-card--feature .s-card-body { grid-area: head; }
+  #projects .s-card--feature .s-feature-foot { grid-area: foot; align-self: end; }
+  #projects .s-card--feature .s-feature-notes { grid-area: notes; padding-top: 8px; }
+
+  /* Notes in two columns so lines stay a comfortable length */
+  #projects .s-card--feature .s-notes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+    border-top: 0;
+  }
+  #projects .s-card--feature .s-notes > div { border-top: 1px solid var(--line); border-bottom: 0; }
+}
+
+
+/* ==========================================================================
+   05 · Skills — package.json
+   ========================================================================== */
+
+#skills .s-deps {
+  display: grid;
+  gap: 28px;
+}
+
+#skills .s-code {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+#skills .s-code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 8px 7px 16px;
+  border-bottom: 1px solid var(--line);
+}
+#skills .s-code-name {
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+}
+
+#skills .s-code-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#skills .s-code-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+#skills .s-pre {
+  margin: 0;
+  width: max-content;
+  min-width: 100%;
+  padding: 18px 24px 20px 0;
+  font: 400 14px/1.75 var(--mono);
+  color: var(--ink);
+  white-space: pre;
+  tab-size: 2;
+  counter-reset: ln;
+}
+#skills .s-pre code { font: inherit; }
+
+/* Line numbers come from CSS, so copying the block gives clean JSON */
+#skills .s-pre .l::before {
+  counter-increment: ln;
+  content: counter(ln);
+  content: counter(ln) / "";
+  display: inline-block;
+  width: 5ch;
+  padding-right: 2ch;
+  text-align: right;
+  color: var(--muted);
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (max-width: 559px) {
+  #skills .s-pre { font-size: 13px; padding-right: 16px; }
+  #skills .s-pre .l::before { width: 4ch; padding-right: 1.5ch; }
+}
+#skills .s-key { font-weight: 500; color: var(--ink); }
+#skills .s-brace { color: var(--accent); }
+#skills .s-brk { color: var(--muted); }
+
+/* Peer dependencies note */
+#skills .s-peer {
+  padding: clamp(18px, 3vw, 26px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#skills .s-peer-key {
+  margin: 0 0 6px;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+}
+#skills .s-peer h3 {
+  margin: 0 0 8px;
+  font: 700 20px/1.3 var(--sans);
+  color: var(--ink);
+}
+#skills .s-peer p:not(.s-peer-key) {
+  margin: 0 0 16px;
+  max-width: 48ch;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+#skills .s-peer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 980px) {
+  #skills .s-deps {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+
+/* ==========================================================================
+   06 · Contact — open an issue
+   ========================================================================== */
+
+#contact .s-contact-grid {
+  display: grid;
+  gap: 28px;
+}
+
+/* GitHub-style new-issue box */
+#contact .s-issue {
+  margin: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+#contact .s-issue-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px clamp(18px, 3vw, 28px);
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+  background: var(--plane);
+  border-bottom: 1px solid var(--line);
+}
+#contact .s-issue-fields {
+  display: grid;
+  gap: 20px;
+  padding: clamp(18px, 3vw, 28px);
+}
+
+#contact .s-field {
+  display: grid;
+  gap: 8px;
+}
+#contact .s-field label {
+  font: 500 15px/1.4 var(--sans);
+  color: var(--ink);
+}
+#contact .s-field input,
+#contact .s-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font: 400 16px/1.5 var(--sans);
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#contact .s-field textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+#contact .s-field input::placeholder,
+#contact .s-field textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+#contact .s-field input:hover,
+#contact .s-field textarea:hover { border-color: var(--muted); }
+#contact .s-field input:focus-visible,
+#contact .s-field textarea:focus-visible,
+#contact .s-select select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+/* Label select drawn as a pill */
+#contact .s-field--label {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+#contact .s-select {
+  position: relative;
+  display: inline-flex;
+  justify-self: start;
+}
+#contact .s-select select {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 44px;
+  padding: 0 40px 0 18px;
+  font: 500 16px/1 var(--mono);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+}
+#contact .s-select option {
+  color: var(--ink);
+  background: var(--bg);
+}
+#contact .s-select::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+#contact .s-issue-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+#contact .s-hint {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Status line: takes no space until JS writes into it */
+#contact .s-form-status {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#contact .s-form-status:not(:empty) {
+  padding: 14px clamp(18px, 3vw, 28px);
+  background: var(--plane);
+  border-top: 1px solid var(--line);
+}
+
+/* Maintainer card */
+#contact .s-maint {
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--plane);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+#contact .s-maint-label {
+  margin: 0 0 6px;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+}
+#contact .s-maint h3 {
+  margin: 0 0 12px;
+  font: 700 20px/1.3 var(--sans);
+  color: var(--ink);
+}
+#contact .s-maint-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+}
+#contact .s-open {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+#contact .s-open::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+#contact .s-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+#contact .s-email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 500 15px/1.4 var(--mono);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+#contact .s-email a:hover { text-decoration-color: currentColor; }
+
+#contact .s-links {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+#contact .s-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 0;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+#contact .s-link-name { font-weight: 500; }
+#contact .s-links a:hover .s-link-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#contact .s-link-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px/1.4 var(--mono);
+  color: var(--muted);
+}
+#contact .s-link-meta svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+@media (min-width: 900px) {
+  #contact .s-contact-grid {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+}
