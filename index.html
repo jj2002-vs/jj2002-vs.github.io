@@ -548,8 +548,68 @@
           </div>
         </article>
 
+        <!-- Jam Ready -->
+        <article class="s-card s-card--feature" aria-labelledby="rel-jam-ready">
+          <div class="shot">
+            <img src="jam-ready.png" alt="Jam Ready main menu with Play, How it works, Godot editor tour, Give feedback and Quit, and the editor tour panel open." loading="lazy" decoding="async" onerror="this.remove()">
+          </div>
+
+          <div class="s-card-body">
+            <div class="s-card-top">
+              <span class="s-state">v0.3.1 · complete (university)</span>
+            </div>
+            <h3 id="rel-jam-ready">Jam Ready</h3>
+            <p class="s-summary">A four-level Godot platformer for students getting ready for their first game jam. Play a level, then open the exact script and function behind what you just did. Built solo, then reshaped by three rounds of playtesting.</p>
+          </div>
+
+          <div class="s-feature-notes">
+            <h4 class="s-notes-title">Release notes</h4>
+            <dl class="s-notes">
+              <div>
+                <dt>feat:</dt>
+                <dd>Four lessons, each a level plus a card pointing to the code behind it: movement with CharacterBody2D, signals through an event bus, RayCast2D and Area2D for enemies, and spawning with a Timer and instantiate().</dd>
+              </div>
+              <div>
+                <dt>fix:</dt>
+                <dd>A tester wrote that <q>its hard navigating godot</q> when looking for the scripts. v0.2.1 added a Godot editor tour to the main menu, and when they came back they said they liked it.</dd>
+              </div>
+              <div>
+                <dt>debug:</dt>
+                <dd>Playtest 1 gave Level 3 a 4/5 and a vague note. Tracing the card against the code showed it pointed to only one of the two functions involved, so v0.2.0 named the floor ray and Hurtbox and pointed to both.</dd>
+              </div>
+              <div>
+                <dt>test:</dt>
+                <dd>Three playtests with two students through an anonymous form, asking for consent and permission to quote first. Both rated it 5/5 for usefulness before a jam. Two people is a small sample, so I treat that as a signal rather than proof.</dd>
+              </div>
+              <div>
+                <dt>a11y:</dt>
+                <dd>Enemies have eyebrows and the locked flag has a padlock, so colour isn't the only clue. Controller support, coyote time and jump buffering make missed jumps less frustrating.</dd>
+              </div>
+              <div>
+                <dt>tooling:</dt>
+                <dd>Levels are text maps in one data file, and every shape and sound is generated in code, so there's no asset pack to find. Builds are tagged in Git.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="s-feature-foot">
+            <div class="s-stills" role="group" aria-label="Jam Ready screenshots, select one to view it larger">
+              <a href="jr-still-1-large.png" data-still data-caption="The Level 3 card after the v0.2.0 rewrite, pointing to both enemy functions"><img src="jr-still-1.png" alt="Lesson 3 card: Enemies and hazards. Explains the RayCast2D floor check and the Area2D Hurtbox, and points to both functions in scripts/enemy.gd." loading="lazy" decoding="async"></a>
+              <a href="jr-still-2-large.png" data-still data-caption="player.gd in Godot: the jump settings sit together, each with a comment"><img src="jr-still-2.png" alt="The Godot editor showing scripts/player.gd, with commented constants for speed, gravity, jump velocity, coyote time and jump buffer." loading="lazy" decoding="async"></a>
+              <a href="jr-still-3-large.png" data-still data-caption="Level 4, added after playtest 2: a turret spawns a projectile on a timer"><img src="jr-still-3.png" alt="Level 4: the player, a coin and a turret firing a projectile across the floor." loading="lazy" decoding="async"></a>
+            </div>
+            <ul class="s-tags" aria-label="Jam Ready tags">
+              <li class="tag">Godot</li>
+              <li class="tag">GDScript</li>
+              <li class="tag">User testing</li>
+              <li class="tag">Teaching</li>
+            </ul>
+            <p class="s-card-foot">Source and docs: <a href="https://github.com/jj2002-vs/jam-ready" target="_blank" rel="noopener">github.com/jj2002-vs/jam-ready</a></p>
+          </div>
+        </article>
+
         <!-- Tilt -->
-        <article class="s-card" aria-labelledby="rel-tilt">
+        <article class="s-card s-card--feature" aria-labelledby="rel-tilt">
           <div class="shot shot--term">
             <pre class="term" aria-label="Build status: the face-expression detector is in progress, the desk creature comes next."><span class="term-prompt" aria-hidden="true">$ </span>tilt --status
 <span class="term-dim">part        status</span>
@@ -564,7 +624,10 @@ creature    <span class="term-dim">next</span></pre>
             </div>
             <h3 id="rel-tilt">Tilt</h3>
             <p class="s-summary">Human-centred prototypes that notice when a gamer is getting frustrated: a tangible Arduino desk creature that reacts, plus an AI face-expression detector.</p>
+          </div>
 
+          <div class="s-feature-notes">
+            <h4 class="s-notes-title">Build notes</h4>
             <dl class="s-notes">
               <div>
                 <dt>feat:</dt>
@@ -579,59 +642,14 @@ creature    <span class="term-dim">next</span></pre>
                 <dd>Shaped by human-centred design and user testing.</dd>
               </div>
             </dl>
+          </div>
 
+          <div class="s-feature-foot">
             <ul class="s-tags" aria-label="Tilt tags">
               <li class="tag">Arduino</li>
               <li class="tag">Python</li>
               <li class="tag">Computer vision</li>
               <li class="tag">Human-centred design</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- Jam Ready -->
-        <article class="s-card" aria-labelledby="rel-jam-ready">
-          <div class="shot">
-            <img src="jam-ready.png" alt="Jam Ready main menu with Play, How it works, Godot editor tour, Give feedback and Quit, and the editor tour panel open." loading="lazy" decoding="async" onerror="this.remove()">
-          </div>
-
-          <div class="s-card-body">
-            <div class="s-card-top">
-              <span class="s-state">v0.3.1 · complete (university)</span>
-            </div>
-            <h3 id="rel-jam-ready">Jam Ready</h3>
-            <p class="s-summary">A short Godot platformer for students new to game jams. Each of its four levels teaches one Godot skill, then tells you exactly which script and function to open to see how it works.</p>
-
-            <dl class="s-notes">
-              <div>
-                <dt>feat:</dt>
-                <dd>Four bite-size levels, each opening with a lesson card: the idea in plain English, where to look in the code, and a jam tip.</dd>
-              </div>
-              <div>
-                <dt>docs:</dt>
-                <dd>Built-in Godot editor tour and How it works screens, with clean, commented code written to be read.</dd>
-              </div>
-              <div>
-                <dt>research:</dt>
-                <dd>Anonymous playtest form linked from the main menu, with consent and opt-in quoting, for student stakeholders.</dd>
-              </div>
-              <div>
-                <dt>dev:</dt>
-                <dd>F1 admin panel and an on-screen version number in dev builds.</dd>
-              </div>
-            </dl>
-
-            <div class="s-stills" role="group" aria-label="Jam Ready screenshots, select one to view it larger">
-              <a href="jr-still-1-large.png" data-still data-caption="Lesson 1 card: moving and jumping with a CharacterBody2D"><img src="jr-still-1.png" alt="Lesson 1 card: Move and jump. Explains velocity and move_and_slide(), and points to scripts/player.gd." loading="lazy" decoding="async"></a>
-              <a href="jr-still-2-large.png" data-still data-caption="Lesson 3 card: enemies, RayCast2D edge checks and hurtboxes"><img src="jr-still-2.png" alt="Lesson 3 card: Enemies and hazards. Explains RayCast2D edge checks and Area2D hurtboxes, and points to scripts/enemy.gd." loading="lazy" decoding="async"></a>
-              <a href="jr-still-3-large.png" data-still data-caption="Level 3 with Godot's collision shapes switched on, as the lesson suggests"><img src="jr-still-3.png" alt="Level 3 in play with visible collision shapes: the enemy's hurtbox outline and its floor-check ray." loading="lazy" decoding="async"></a>
-            </div>
-
-            <ul class="s-tags" aria-label="Jam Ready tags">
-              <li class="tag">Godot</li>
-              <li class="tag">GDScript</li>
-              <li class="tag">Teaching</li>
-              <li class="tag">User research</li>
             </ul>
           </div>
         </article>
