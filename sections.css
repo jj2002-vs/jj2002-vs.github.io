@@ -379,13 +379,165 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+#projects .s-stills a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+  cursor: zoom-in;
+  --mx: 50%;
+  --my: 50%;
+}
 #projects .s-stills img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius) - 4px);
+  transition: transform .35s ease;
+}
+/* Hover: the room goes dark and the pointer becomes a small torch */
+#projects .s-stills a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 26px, rgba(4, 5, 6, .78) 64px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+#projects .s-stills a::after {
+  content: "view";
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(6, 7, 8, .78);
+  color: #ededea;
+  font: 500 11px/1.6 var(--mono);
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+#projects .s-stills a:hover::before,
+#projects .s-stills a:hover::after,
+#projects .s-stills a:focus-visible::after { opacity: 1; transform: none; }
+#projects .s-stills a:hover img,
+#projects .s-stills a:focus-visible img { transform: scale(1.04); }
+#projects .s-stills a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Torch viewer: the enlarged still, lit by a flashlight ---------- */
+html.torch-open { overflow: hidden; }
+.torch {
+  --torch-w: min(92vw, 1600px, calc((100vh - 176px) * 16 / 9));
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 56px 16px 20px;
+  background: #060708;
+  color: #ededea;
+  font-family: var(--mono);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+@supports (height: 100dvh) {
+  .torch { --torch-w: min(92vw, 1600px, calc((100dvh - 176px) * 16 / 9)); }
+}
+.torch[hidden] { display: none; }
+.torch.is-open { opacity: 1; }
+.torch-fig {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: var(--torch-w);
+  transform: scale(.97);
+  transition: transform .25s ease;
+}
+.torch.is-open .torch-fig { transform: none; }
+.torch-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 80px rgba(0, 0, 0, .6);
+  touch-action: pan-y pinch-zoom;
+}
+.torch-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.torch-dark {
+  --x: 50%;
+  --y: 50%;
+  --r: 0px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--x) var(--y),
+    rgba(255, 236, 190, .10) 0,
+    rgba(0, 0, 0, 0) var(--r),
+    rgba(4, 5, 6, .96) calc(var(--r) * 1.45 + 28px));
+}
+.torch.is-torch .torch-frame { cursor: none; touch-action: none; }
+.torch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a3a39d;
+}
+.torch-count { color: #3fb950; }
+.torch-cap { color: #ededea; }
+.torch-hint { margin-left: auto; color: #a3a39d; }
+.torch:not(.is-torch) .torch-hint { display: none; }
+.torch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.torch-btn {
+  appearance: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: transparent;
+  color: #ededea;
+  font: 500 13px/1.2 var(--mono);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+.torch-btn:hover { border-color: #3fb950; }
+.torch-btn:focus-visible { outline: 2px solid #3fb950; outline-offset: 2px; }
+.torch-btn[aria-pressed="true"] { background: #3fb950; border-color: #3fb950; color: #0b1a0f; }
+.torch-close { position: absolute; top: 12px; right: 16px; }
+.torch kbd {
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 11px;
+  opacity: .6;
+}
+@media (hover: none) {
+  .torch kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .torch, .torch-fig, #projects .s-stills img { transition: none; }
 }
 
 #projects .s-card-body {
