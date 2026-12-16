@@ -363,6 +363,30 @@
   object-fit: cover;
   color: transparent; /* hide alt text flash before onerror removes a missing image */
 }
+#projects .shot video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Dead Zone stills: three thumbnails in a row */
+#projects .s-stills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+#projects .s-stills img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) - 4px);
+}
 
 #projects .s-card-body {
   flex: 1;
