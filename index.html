@@ -351,7 +351,9 @@
           <ul class="s-checklist">
             <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>BSc Computer Science — graduating 2028</span></li>
             <li class="is-done"><span class="s-box" aria-hidden="true">[x]</span><span><span class="s-sr">Done: </span>NHS IT support placements (3)</span></li>
+            <li class="is-done"><span class="s-box" aria-hidden="true">[x]</span><span><span class="s-sr">Done: </span>Shipped Jam Ready, a Godot tutorial game</span></li>
             <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>Building Dead Zone</span></li>
+            <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>Building Tilt, an on-device face-expression detector</span></li>
             <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>Open to junior developer and IT roles</span></li>
           </ul>
           <p class="s-readme-foot">Based in London, UK</p>
@@ -531,7 +533,7 @@
           </div>
 
           <div class="s-feature-foot">
-            <div class="s-stills" role="group" aria-label="Dead Zone screenshots, select one to view it larger">
+            <div class="s-stills" data-torch role="group" aria-label="Dead Zone screenshots, select one to view it larger">
               <a href="dz-still-1-large.jpg" data-still data-caption="The Listener, caught in the flashlight beam and laser sight"><img src="dz-still-1.jpg" alt="The Listener boss crawling across the snowy yard as the player's flashlight and laser sight find it." loading="lazy" decoding="async"></a>
               <a href="dz-still-2-large.jpg" data-still data-caption="A flashlight cone cutting through a dark garage, walls casting 2D shadows"><img src="dz-still-2.jpg" alt="A flashlight beam cutting through a dark garage, with walls and a parked vehicle casting shadows." loading="lazy" decoding="async"></a>
               <a href="dz-still-3-large.jpg" data-still data-caption="The Listener stunned in the horde, its back is the weak point"><img src="dz-still-3.jpg" alt="A stunned Listener surrounded by red-eyed zombies, with the prompt 'It's stunned - hit its back'." loading="lazy" decoding="async"></a>
@@ -548,8 +550,11 @@
 
         <!-- Tilt -->
         <article class="s-card" aria-labelledby="rel-tilt">
-          <div class="shot">
-            <span class="shot-cap">screenshot coming soon</span>
+          <div class="shot shot--term">
+            <pre class="term" aria-label="Build status: the face-expression detector is in progress, the desk creature comes next."><span class="term-prompt" aria-hidden="true">$ </span>tilt --status
+<span class="term-dim">part        status</span>
+detector    <span class="term-live">in progress</span>
+creature    <span class="term-dim">next</span></pre>
             <img src="tilt.png" alt="Tilt prototype: Arduino desk creature and face-expression detector" loading="lazy" decoding="async" onerror="this.remove()">
           </div>
 
@@ -567,7 +572,7 @@
               </div>
               <div>
                 <dt>research:</dt>
-                <dd>AI face-expression detector that uses computer vision to pick up frustration.</dd>
+                <dd>Face-expression detector that runs on-device on a Seeed XIAO ESP32S3 Sense, trained on the public FER-2013 dataset to tell calm, tilted and nobody apart. Being built first.</dd>
               </div>
               <div>
                 <dt>test:</dt>
@@ -587,37 +592,46 @@
         <!-- Jam Ready -->
         <article class="s-card" aria-labelledby="rel-jam-ready">
           <div class="shot">
-            <span class="shot-cap">screenshot coming soon</span>
-            <img src="jam-ready.png" alt="Jam Ready tutorial platformer screenshot" loading="lazy" decoding="async" onerror="this.remove()">
+            <img src="jam-ready.png" alt="Jam Ready main menu with Play, How it works, Godot editor tour, Give feedback and Quit, and the editor tour panel open." loading="lazy" decoding="async" onerror="this.remove()">
           </div>
 
           <div class="s-card-body">
             <div class="s-card-top">
-              <span class="s-state">in progress (university)</span>
+              <span class="s-state">v0.3.1 · complete (university)</span>
             </div>
             <h3 id="rel-jam-ready">Jam Ready</h3>
-            <p class="s-summary">A short Godot tutorial platformer for students new to game jams, co-designed with a panel of students as stakeholders.</p>
+            <p class="s-summary">A short Godot platformer for students new to game jams. Each of its four levels teaches one Godot skill, then tells you exactly which script and function to open to see how it works.</p>
 
             <dl class="s-notes">
               <div>
-                <dt>research:</dt>
-                <dd>Co-design and user research with a student panel, engaged as stakeholders.</dd>
-              </div>
-              <div>
                 <dt>feat:</dt>
-                <dd>Short tutorial platformer built in Godot for first-time game jammers.</dd>
+                <dd>Four bite-size levels, each opening with a lesson card: the idea in plain English, where to look in the code, and a jam tip.</dd>
               </div>
               <div>
                 <dt>docs:</dt>
-                <dd>Documentation and teaching aimed at students who are new to game jams.</dd>
+                <dd>Built-in Godot editor tour and How it works screens, with clean, commented code written to be read.</dd>
+              </div>
+              <div>
+                <dt>research:</dt>
+                <dd>Anonymous playtest form linked from the main menu, with consent and opt-in quoting, for student stakeholders.</dd>
+              </div>
+              <div>
+                <dt>dev:</dt>
+                <dd>F1 admin panel and an on-screen version number in dev builds.</dd>
               </div>
             </dl>
 
+            <div class="s-stills" role="group" aria-label="Jam Ready screenshots, select one to view it larger">
+              <a href="jr-still-1-large.png" data-still data-caption="Lesson 1 card: moving and jumping with a CharacterBody2D"><img src="jr-still-1.png" alt="Lesson 1 card: Move and jump. Explains velocity and move_and_slide(), and points to scripts/player.gd." loading="lazy" decoding="async"></a>
+              <a href="jr-still-2-large.png" data-still data-caption="Lesson 3 card: enemies, RayCast2D edge checks and hurtboxes"><img src="jr-still-2.png" alt="Lesson 3 card: Enemies and hazards. Explains RayCast2D edge checks and Area2D hurtboxes, and points to scripts/enemy.gd." loading="lazy" decoding="async"></a>
+              <a href="jr-still-3-large.png" data-still data-caption="Level 3 with Godot's collision shapes switched on, as the lesson suggests"><img src="jr-still-3.png" alt="Level 3 in play with visible collision shapes: the enemy's hurtbox outline and its floor-check ray." loading="lazy" decoding="async"></a>
+            </div>
+
             <ul class="s-tags" aria-label="Jam Ready tags">
               <li class="tag">Godot</li>
+              <li class="tag">GDScript</li>
+              <li class="tag">Teaching</li>
               <li class="tag">User research</li>
-              <li class="tag">Co-design</li>
-              <li class="tag">Documentation</li>
             </ul>
           </div>
         </article>

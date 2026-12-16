@@ -6,13 +6,16 @@
    - Torch mode (T) turns the lights back off so you can look around with
      the pointer, or by dragging on a touch screen.
    - Arrow keys or a swipe move between stills; Esc or a click outside closes.
+   - Only galleries marked data-torch get the torch; others simply fade in.
    Without JavaScript the links simply open the full-size images.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var links = Array.prototype.slice.call(document.querySelectorAll('a[data-still]'));
-  if (!links.length) return;
+  var allLinks = Array.prototype.slice.call(document.querySelectorAll('a[data-still]'));
+  if (!allLinks.length) return;
+  var links = allLinks;     // the stills in the gallery that is open
+  var torchGallery = true;  // whether that gallery uses the torch
 
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,7 +24,7 @@
   var SWEEP_MS = 820;
 
   /* ---------- Hover torch on the thumbnails ---------- */
-  links.forEach(function (link) {
+  allLinks.forEach(function (link) {
     link.addEventListener('pointermove', function (event) {
       var box = link.getBoundingClientRect();
       link.style.setProperty('--mx', (event.clientX - box.left) + 'px');
@@ -144,6 +147,7 @@
   }
 
   function toggleTorch() {
+    if (!torchGallery) return;
     setTorch(!torchOn);
     if (torchOn) dim(); else reveal({ x: beam.x, y: beam.y });
   }
@@ -160,7 +164,12 @@
     var thumb = link.querySelector('img');
     img.alt = thumb ? thumb.alt : '';
 
-    var go = function () { if (token === showToken) reveal(from); };
+    var go = function () {
+      if (token !== showToken) return;
+      img.classList.remove('is-loading');
+      if (torchGallery) reveal(from); else setBeam(0.5, 0.5, 0, false);
+    };
+    if (!torchGallery) img.classList.add('is-loading');
     var src = link.getAttribute('href');
     if (img.getAttribute('src') === src && img.complete) { go(); return; }
     img.onload = go;
@@ -176,8 +185,13 @@
     show(index + direction, { x: direction > 0 ? 0.92 : 0.08, y: 0.5 });
   }
 
-  function open(i, event) {
-    opener = links[i];
+  function open(link, event) {
+    var gallery = link.closest('.s-stills') || document;
+    links = Array.prototype.slice.call(gallery.querySelectorAll('a[data-still]'));
+    torchGallery = gallery !== document && gallery.hasAttribute('data-torch');
+    viewer.classList.toggle('is-plain', !torchGallery);
+    var i = links.indexOf(link);
+    opener = link;
     var from = { x: 0.5, y: 0.5 };
     if (event && event.detail && event.clientX != null) { // mouse or touch: start where they clicked
       var box = opener.getBoundingClientRect();
@@ -220,11 +234,11 @@
   }
 
   /* ---------- Wiring ---------- */
-  links.forEach(function (link, i) {
+  allLinks.forEach(function (link) {
     link.addEventListener('click', function (event) {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return; // let new-tab clicks through
       event.preventDefault();
-      open(i, event);
+      open(link, event);
     });
   });
 
