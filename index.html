@@ -352,6 +352,7 @@
             <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>BSc Computer Science — graduating 2028</span></li>
             <li class="is-done"><span class="s-box" aria-hidden="true">[x]</span><span><span class="s-sr">Done: </span>NHS IT support placements (3)</span></li>
             <li class="is-done"><span class="s-box" aria-hidden="true">[x]</span><span><span class="s-sr">Done: </span>Shipped Jam Ready, a Godot tutorial game</span></li>
+            <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>Building Dead Signal, a tactical game in Godot</span></li>
             <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>Building Dead Zone</span></li>
             <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>Building Tilt, an on-device face-expression detector</span></li>
             <li><span class="s-box" aria-hidden="true">[ ]</span><span><span class="s-sr">Ongoing: </span>Open to junior developer and IT roles</span></li>
@@ -386,7 +387,7 @@
             <p class="s-rel-place">BSc Computer Science and personal projects</p>
             <ul class="s-changes">
               <li class="s-add"><span class="s-mark">+ Added</span><span>BSc Computer Science, graduating in 2028.</span></li>
-              <li class="s-add"><span class="s-mark">+ Added</span><span>Dead Zone, Tilt and Jam Ready (<a href="#projects">see releases</a>).</span></li>
+              <li class="s-add"><span class="s-mark">+ Added</span><span>Dead Signal, Dead Zone, Tilt and Jam Ready (<a href="#projects">see releases</a>).</span></li>
               <li><span class="s-mark">~ Improved</span><span>C#, Java, SQL and JavaScript through coursework and personal projects.</span></li>
             </ul>
           </div>
@@ -491,7 +492,68 @@
       </div>
 
       <div class="s-releases">
-        <!-- Featured release: Dead Zone -->
+        <!-- Featured release: Dead Signal -->
+        <article class="s-card s-card--feature" aria-labelledby="rel-dead-signal">
+          <div class="shot">
+            <video src="dead-signal-showcase.mp4" poster="dead-signal.jpg" controls muted playsinline preload="none" aria-label="Dead Signal footage: four routes drawn on the floor plan, the squad clearing a corridor from above, the same moment from behind an officer, and a door opened with a battering ram."></video>
+          </div>
+
+          <div class="s-card-body">
+            <div class="s-card-top">
+              <span class="tag s-flag-latest">Latest release</span>
+              <span class="s-state">v0.45 · in development</span>
+            </div>
+            <h3 id="rel-dead-signal">Dead Signal</h3>
+            <p class="s-summary">A top-down tactical game in Godot, set in 1998, with the look of a PlayStation 1 game. You draw a plan for four SWAT officers, then watch it run against armed cultists and the infected. Underneath are a route planner, enemies that work together and a pipeline that builds the content from code.</p>
+          </div>
+
+          <div class="s-feature-notes">
+            <h4 class="s-notes-title">Release notes</h4>
+            <dl class="s-notes">
+              <div>
+                <dt>feat:</dt>
+                <dd>Routes are drawn freehand, kept on walkable ground, smoothed and resampled every 25 cm. Doors, holds, grenades and go-codes sit on the line as markers, so a plan can be edited at any point and replayed.</dd>
+              </div>
+              <div>
+                <dt>ai:</dt>
+                <dd>Cultists take cover, fall back through doors and run round a ballistic shield to its open side. They pick a spot by testing points around the target for a clear view and a safe path.</dd>
+              </div>
+              <div>
+                <dt>fix:</dt>
+                <dd>In simulated fights, 80% of cultists going round the shield were shot on the way. Now they only go while the shield is busy with someone else, and almost none are.</dd>
+              </div>
+              <div>
+                <dt>arch:</dt>
+                <dd>Weapons, missions, level details and a 206-node skill web live in data files, so new content rarely needs new code.</dd>
+              </div>
+              <div>
+                <dt>tooling:</dt>
+                <dd>Python scripts build four of the five maps and more than 250 low-poly models, textures included. Changing one officer rebuilds every version of him in seconds.</dd>
+              </div>
+              <div>
+                <dt>test:</dt>
+                <dd>An automated run puts the game through 667 checks before each version, from how far a door kick can be heard to what a save file holds.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="s-feature-foot">
+            <div class="s-stills" role="group" aria-label="Dead Signal screenshots, select one to view it larger">
+              <a href="ds-still-1-large.jpg" data-still data-caption="Planning: four routes with their stops, drawn over the real rooms"><img src="ds-still-1.jpg" alt="Floor plan of an apartment block with angled bays, four coloured routes running down the main corridor and round a corner." loading="lazy" decoding="async"></a>
+              <a href="ds-still-2-large.jpg" data-still data-caption="The plan running: the squad in the corridor, seen from above"><img src="ds-still-2.jpg" alt="Top-down view of furnished 1990s apartments with four officers in the corridor and a cultist in the next room." loading="lazy" decoding="async"></a>
+              <a href="ds-still-3-large.jpg" data-still data-caption="Over the shoulder: the same plan, watched from behind an officer"><img src="ds-still-3.jpg" alt="View from behind an officer with POLICE on his back, walking down a corridor lit by wall lamps." loading="lazy" decoding="async"></a>
+            </div>
+            <ul class="s-tags" aria-label="Dead Signal tags">
+              <li class="tag">Godot</li>
+              <li class="tag">Python</li>
+              <li class="tag">Game AI</li>
+              <li class="tag">Automated testing</li>
+            </ul>
+            <p class="s-card-foot">Video and stills: in-engine footage. Source on request.</p>
+          </div>
+        </article>
+
+        <!-- Dead Zone -->
         <article class="s-card s-card--feature" aria-labelledby="rel-dead-zone">
           <div class="shot">
             <video src="dead-zone-showcase.mp4" poster="dead-zone.jpg" controls muted playsinline preload="none" aria-label="41-second Dead Zone tech showcase: dynamic 2D lighting and soft shadows, hit effects and bloom, 20-plus zombies at over 240 FPS, power-ups, and the Listener boss fight."></video>
@@ -499,7 +561,6 @@
 
           <div class="s-card-body">
             <div class="s-card-top">
-              <span class="tag s-flag-latest">Latest release</span>
               <span class="s-state">in development</span>
             </div>
             <h3 id="rel-dead-zone">Dead Zone</h3>
